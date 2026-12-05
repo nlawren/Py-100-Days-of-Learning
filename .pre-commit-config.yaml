@@ -8,17 +8,13 @@ repos:
       - id: check-merge-conflict
       - id: check-shebang-scripts-are-executable
       - id: check-symlinks
-      - id: check-toml
-      - id: check-yaml
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
-
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
     hooks:
       - id: gitleaks
-
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
     rev: v0.17.6
@@ -28,41 +24,45 @@ repos:
         args: [--fix]
       # Run the formatter.
       - id: ruff-format
-
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.109
+    rev: v0.0.112
     hooks:
       - id: ty
-
+  - repo: local
+    hooks:
+      - id: yamlfmt
+        name: yamlfmt
+        entry: yamlfmt
+        language: system
+        types: [yaml]
+  - repo: https://github.com/tombi-toml/tombi-pre-commit
+    rev: v1.11.3
+    hooks:
+      - id: tombi-format
+      - id: tombi-lint
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
     hooks:
       - id: actionlint-docker
-
   - repo: https://github.com/abravalheri/validate-pyproject
     rev: "v0.27"
     hooks:
       - id: validate-pyproject
-
-  # Prettier
-  - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.1
-    hooks:
-      - id: prettier
-        types: [yaml]
-
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.33.1
     hooks:
       - id: zizmor
-
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: 0.39.0
     hooks:
       - id: check-github-workflows
-
-  - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.6
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
     hooks:
-      - id: rumdl # Lint only; add args [--fix] to auto-fix
-      - id: rumdl-fmt # Pure format, always exits 0
+      - id: yamllint
+        args: [--strict]
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.3.8
+    hooks:
+      - id: rumdl
+      - id: rumdl-fmt
