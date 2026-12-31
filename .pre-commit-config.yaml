@@ -36,7 +36,7 @@ repos:
         language: system
         types: [yaml]
   - repo: https://github.com/tombi-toml/tombi-pre-commit
-    rev: v1.12.1
+    rev: v1.12.4
     hooks:
       - id: tombi-format
       - id: tombi-lint
@@ -62,7 +62,7 @@ repos:
       - id: yamllint
         args: [--strict]
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.4.3
+    rev: v0.4.4
     hooks:
       - id: rumdl
       - id: rumdl-fmt
